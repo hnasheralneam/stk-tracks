@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<music title    = "March of the White City"
+       composer = "Antigravity"
+       file     = "minas_tirith.ogg"
+       fast     = "true"
+       fast-filename = "minas_tirith_fast.ogg"
+       gain     = "0.95"/>

@@ -1,0 +1,29 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Blender build outputs and backups
+*.blend
+*.blend1
+*.blend2
+
+# Exported SuperTuxKart track binaries/textures (regenerate with build_track.py)
+tracks/*/export/
+
+# Generated QA renders and intermediate overlays
+tracks/*/audit/
+tracks/*/gallery/
+tracks/*/drive_qa/
+tracks/*/drivethrough/
+tracks/*/preview_*.png
+tracks/*/preview_*.jpg
+tracks/umbc_campus/ref/qa_*.json
+tracks/umbc_campus/ref/*overlay.png
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
