@@ -1,14 +1,14 @@
-# Mines of Moria — Khazad-dûm Track Plan
+# Mines of Moria: Khazad-dûm Track Plan
 
 ## Track Brief
 
 ```
 track_id:        moria
-name:            Mines of Moria — Khazad-dûm
+name:            Mines of Moria: Khazad-dûm
 groups:          standard
 designer:        hna and Mistral Vibe
 type:            race track (three-lap circuit)
-theme & mood:    Dark underground dwarven kingdom — torchlit basalt halls,
+theme & mood:    Dark underground dwarven kingdom: torchlit basalt halls,
                  mithril veins, lava falls, deep chasms, ancient stone bridges,
                  and the echoing grandeur of Khazad-dûm
 target difficulty: Intermediate to Advanced
@@ -33,21 +33,21 @@ constraints:     Reuse stk-assets textures where possible, original geometry,
 ## 1. Creative Vision
 
 The Mines of Moria track should feel like racing through the greatest dwarven
-kingdom ever built — now abandoned, dark, and dangerous. The player descends
+kingdom ever built, now abandoned, dark, and dangerous. The player descends
 from the holy West-gate of Moria into the deep halls of Khazad-dûm, navigating
 ancient dwarven roadways, crossing the legendary Bridge over the chasm, and
 racing past lava falls and mithril veins before emerging back to the surface.
 
 **Key emotional beats:**
-1. **Descent** — Entering the mines, torchlight fading, the weight of stone above
-2. **Wonder** — The vast pillared halls, mithril glimmering in the dark
-3. **Dread** — The Bridge of Khazad-dûm, narrow and exposed over the abyss
-4. **Action** — Lava channels, falling debris, tight dwarven corridors
-5. **Triumph** — Bursting out through the East-gate back into daylight
+1. **Descent**: Entering the mines, torchlight fading, the weight of stone above
+2. **Wonder**: The vast pillared halls, mithril glimmering in the dark
+3. **Dread**: The Bridge of Khazad-dûm, narrow and exposed over the abyss
+4. **Action**: Lava channels, falling debris, tight dwarven corridors
+5. **Triumph**: Bursting out through the East-gate back into daylight
 
 ---
 
-## 2. Track Layout — Sector by Sector
+## 2. Track Layout (Sector by Sector)
 
 ### Overview Map (top-down)
 
@@ -294,7 +294,7 @@ tracks/moria/
 
 ## 10. References
 
-- **Books**: Fellowship of the Ring — "A Journey in the Dark", "The Bridge of Khazad-dûm"
-- **Films**: LOTR: Fellowship — Moria sequence
+- **Books**: Fellowship of the Ring, "A Journey in the Dark" and "The Bridge of Khazad-dûm"
+- **Films**: LOTR: Fellowship, Moria sequence
 - **Key locations**: West-gate, 21st Hall, Bridge of Khazad-dûm, Balin's Tomb, East-gate
 - **Existing tracks**: `erebor_dale` (underground mine sections), `minas_tirith` (grand architecture)

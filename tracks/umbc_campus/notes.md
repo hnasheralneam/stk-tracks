@@ -1,4 +1,4 @@
-# Track Brief + Design — umbc_campus "Retrievers on the Hilltop"
+# Track Brief + Design: umbc_campus "Retrievers on the Hilltop"
 
 ## v7.8: a wide line no longer costs a lap (2026-12-09)
 
@@ -14,17 +14,17 @@ finite p1–p2 segment** (`CheckLine::isTriggered` → irrlicht
 `getIntersectionWithLimitedLine`, inclusive of the end points). And the lap line
 is only **re-armed when the last group in the chain fires** (`CheckLap` needs
 the line active + `isOnRoad` + first 10 % of the lap). So one gate missed
-anywhere on the lap means *the lap never counts again* — exactly "I missed an
-entire loop" — even though nothing else in the game punishes going wide: the
+anywhere on the lap means *the lap never counts again* (exactly "I missed an
+entire loop"), even though nothing else in the game punishes going wide: the
 verge is drivable on purpose and only the pond rescues.
 
 The gates were sized from the asphalt (`w/2 + 1.2 m`). In the 7 m one-lane dip
 that is ±4.7 m, so a line 3.6 m off centre was already outside the gate.
 
-### Fix 1 — gates span the drivable corridor
+### Fix 1: gates span the drivable corridor
 
 `asphalt_gate_extent()` now unions the tarmac measurement with
-`±(road half width + GATE_VERGE)`, `GATE_VERGE = 12.0 m` — the distance a kart
+`±(road half width + GATE_VERGE)`, `GATE_VERGE = 12.0 m` (the distance a kart
 can be off the road and still be on the 30 cm-drop verge the ground rule
 provides. Only a kart properly out in the grass can miss a gate now. The
 asymmetric junction walk and the 30 m cap stay, so a gate next to a wide
@@ -35,7 +35,7 @@ tarmac): `c008 3.5→30.0 m`, `c021 8.0→30.0 m`, `c021_east 5.0→21.9 m`,
 Widening alone is not enough on its own: a kart sent into the grass by a
 bump or a birded rescue can still skip one plane. Hence:
 
-### Fix 2 — the chain tolerates one miss
+### Fix 2: the chain tolerates one miss
 
 `thicken_check_chain()` (in `tools/stkexport.py`, shared by both tracks)
 post-processes the exported `scene.xml`: every structure's `other-ids` arms the
@@ -43,11 +43,11 @@ post-processes the exported `scene.xml`: every structure's `other-ids` arms the
 only the next one. One missed gate is then skipped over and the chain continues;
 **two in a row still stop it**, so cutting a whole section out of the lap is
 still caught. `same-group` is untouched, so triggering a shortcut's parallel
-member still retires the main-route member — route order cannot break
+member still retires the main-route member, so route order cannot break
 (`CheckStructure::trigger` only deactivates its own group and activates the
 listed ids).
 
-### Fix 3 — the build now proves it
+### Fix 3: the build now proves it
 
 `tools/checkqa.py` replays the game's state machine over the **exported**
 `quads.xml` + `scene.xml` (real activation rules: only the active structure
@@ -60,7 +60,7 @@ to export** if any line loses a lap. Lines tested per build:
 - both alternate routes (the east shortcut and the roundabout bypass), each
   ±4…±12 m;
 - **single excursions** 10 m (inside the corridor) and 26 m (properly in the
-  grass, misses a gate outright) at 50 positions around the lap — 50 excursions
+  grass, misses a gate outright) at 50 positions around the lap (50 excursions
   at 26 m: **49/50 survive** (the single one is the start line itself, where the
   excursion is ramped in and no gate is skipped). For comparison the same
   excursions with the old single-group chain: 38/50 at 20 m, **2/50 at 26 m**;
@@ -97,7 +97,7 @@ Feedback that drove this pass:
 The shortcut centreline starts and ends *on* the main line, so its first and
 last ~25 m lie inside the main carriageway. They were built at full width, which
 stamped a second, narrower road with its own edge lines and centre dashes across
-the middle of the boulevard — the "shortcut appearing in the middle of the main
+the middle of the boulevard (the "shortcut appearing in the middle of the main
 road".
 
 - **Tapered mouths.** `build_alt` now ramps each alt strip from **30 %** of its
@@ -113,7 +113,7 @@ road".
 ### The registration miss
 
 Not a shortcut problem: checkline gates were sized `road width / 2 + 1.5`, but
-at a junction the drivable surface is the **union of the strips** — the shortcut
+at a junction the drivable surface is the **union of the strips**; the shortcut
 fork/rejoin, the dip entry (Center Road meeting Hilltop Circle) and the
 roundabout approaches are 20-35 m of asphalt while one strip there is 7-16 m. A
 kart on a normal wide line at those planes passed outside the segment, so its
@@ -140,7 +140,7 @@ checkpoint group never advanced and it was scored a lap down without cutting.
 
 - **Silhouette.** The single ellipsoid canopy is replaced by a cluster of
   **4-6 lobes** at staggered heights plus a core mass and two crown clumps, all
-  individually roughened — the outline is scalloped instead of a green ball.
+  individually roughened, so the outline is scalloped instead of a green ball.
 - **Structure.** Root flare, two-segment trunk, and 4-6 tapered limbs running
   from the trunk *into* their lobe (tips kept inside the foliage so no branch
   spikes out).
@@ -217,7 +217,7 @@ Feedback that drove this pass:
 > the ground."*
 
 - **Grass.** The lawns were a 256 px stock texture tiled every 12 m, which read
-  as one flat green sheet. `tools/gentex.py` now builds seamless 1024 px sets —
+  as one flat green sheet. `tools/gentex.py` now builds seamless 1024 px sets:
   broad patches, clump noise, mottling and a stretched blade grain, plus irregular
   straw patches: `grass_lawn`, `grass_meadow` (clover flowers, deeper green),
   `grass_dry` and mow-striped `grass_field`. Fixed `tile_noise`'s bilerp corner
@@ -236,7 +236,7 @@ Feedback that drove this pass:
   carriageway end of Hilltop Circle inside 42 m, not from one lane.
 - **Foundations.** Buildings took the ground height at the footprint centroid
   and buried the plinth 2.5 m, so any hillside building hung in the air on its
-  downhill side — the apartment row on the west side of Center Road (Breton,
+  downhill side: the apartment row on the west side of Center Road (Breton,
   Deep Creek, Sideling, Casselman, Elk, Pocomoke) is exactly that case. The
   plinth is now measured from the lowest ground anywhere under the footprint
   (vertices, edge quarter points and centroid) and buried 1.8 m below it.
@@ -348,7 +348,7 @@ This pass builds on v7.1 (full-width boosters, parking stalls, traffic signals).
 
 ### The reset-point problem was the driveline, not checkline spacing
 STK's rescue does **not** use checklines: `LinearWorld::getRescuePositionIndex()`
-rescues to `TrackSector::rescue()` — the last *valid graph node* minus two
+rescues to `TrackSector::rescue()` (the last *valid graph node* minus two
 predecessors. There is one graph node per **driveline quad**, and a node is only
 valid while the kart centre is inside that quad (`findRoadSector`). The driveline
 was a fixed `loop.half - 0.6` = 9.4 m half width while the tarmac is 13-22 m
@@ -517,7 +517,7 @@ corner and dives in **past True Grit's along Center Road and Poplar Avenue**.
 ### Laps, pickups and boosters
 - **Lap counted twice:** the first checkline sat exactly on the lap line, so the
   lap line activated its group in the same frame the kart crossed it and that
-  crossing was ignored — every lap needed two circuits. The first checkline now
+  crossing was ignored, so every lap needed two circuits. The first checkline now
   sits 70 m after the start; headless profile: **207 s per lap** (one circuit).
 - **Pickups:** 12 evenly spaced rows of three across the road (two on the narrow
   dip) plus 6 nitro rows in the gaps, skipping booster zones. No pickup shares a
@@ -642,7 +642,7 @@ the geometry** (`tools/mapart.py`):
    +Y north (`ref/meta.json["mode"] = "artwork"`)
 
 Fidelity check (route vs. the drawn line): **mean 0.61 m, p90 0.80 m, max 6.65 m**,
-0 points further than 10 m — the loop *is* the pen stroke now.
+0 points further than 10 m; the loop *is* the pen stroke now.
 
 | file | contents |
 | --- | --- |
@@ -658,7 +658,7 @@ groups / 47 checklines, **96 buildings** (25 hero, 30 residence, 41 general),
 5 ponds, 1,300 trees, 32 k faces of props.
 
 Buildings that the pen was drawn across are slid (and if necessary shrunk) clear of
-the corridor instead of being deleted — refusing anything within 12 m of the racing
+the corridor instead of being deleted; refusing anything within 12 m of the racing
 line used to throw away 20 of the 116 footprints in the campus core. 8 still cannot
 fit between the two close route branches and are dropped.
 
@@ -690,14 +690,14 @@ Fixes:
 
 1. every main group inside a shortcut's span now gets a member on the shortcut,
    evenly spaced between 10 % and 90 % of its length (18 extra checklines);
-2. the lap line was 12.8 m wide on a 13 m road — the main driveline is now 6.7 m
+2. the lap line was 12.8 m wide on a 13 m road, so the main driveline is now 6.7 m
    half-width (13.4 m) so a kart hugging the outer edge still triggers the finish;
 3. `ref/checks_overlay.png` draws every gate (green = main, orange = shortcut pair)
    over the marked map.
 
 Validated by replaying STK's gate logic over the exported `scene.xml` for all
 three paths (main, via alt1, via alt2): each crosses exactly one member per group,
-in order, 45 steps then the lap line — 3/3 complete. Headless auto-drive re-check:
+in order, 45 steps then the lap line (3/3 complete). Headless auto-drive re-check:
 1 lap in 170.4 s, 0 rescues.
 
 ## v3: reference-driven layout (superseded)
@@ -716,7 +716,7 @@ fits it to OpenStreetMap, and writes:
 
 `build_track.py` then only has to turn that reference into geometry:
 
-1. smooth the route 3× (binomial, closed) — pixel tracing leaves ~0.5 m of lateral
+1. smooth the route 3× (binomial, closed), since pixel tracing leaves ~0.5 m of lateral
    noise, which used to show up as a saw-toothed road edge. Min corner radius 13.7 →
    20.5 m.
 2. road width 13 m + up to 6 m extra through corners, tapered over 24 smoothing
@@ -735,7 +735,7 @@ fits it to OpenStreetMap, and writes:
 
 ### Route
 
-Start/finish on the **west straight** — deliberately outside both shortcut spans so
+Start/finish on the **west straight**, deliberately outside both shortcut spans so
 the lap always counts. The lap runs clockwise around the UMBC core: north along
 Hilltop Circle past the residence halls, east across the north side, the Stadium /
 Walker Ave side with the two shortcut branches, south around the arena, and back up
@@ -796,7 +796,7 @@ the game as `addon_umbc_campus`:
     supertuxkart --track=addon_umbc_campus
     # or launch supertuxkart and pick it under the Add-Ons track group
 
-(The beta `stk-balanceSTK2` copy was removed — user asked to keep the normal build
+(The beta `stk-balanceSTK2` copy was removed; the user asked to keep the normal build
 only.)
 
 When launching from a shell, pass at least one `--ai=` kart: `--aiNP=` (zero player
@@ -819,7 +819,7 @@ materials, drivelines and checklines are warning-free in the log.
 ## Notes / easter eggs
 
 - Start gantry banner: "16 > 1 / NEVER FORGET 2018".
-- Road-closed scene at s = 60 m: striped barricade, cones, "STADIUM CLOSED — GAME
+- Road-closed scene at s = 60 m: striped barricade, cones, "STADIUM CLOSED: GAME
   DAY / DETOUR: CAMPUS TOUR ROUTE →" and "→ DETOUR" signs.
 - Campus roads, parking lots, lawns and ponds are the map artwork itself, baked
   into `textures/campus_ground.png`, so the world matches the printed map by

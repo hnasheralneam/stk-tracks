@@ -1,4 +1,4 @@
-# Rivendell — The Last Homely House
+# Rivendell: The Last Homely House
 
 - Track ID `rivendell`, Add-Ons (`addon_rivendell`), hna and Antigravity, forward three-lap race.
 - Tolkien watercolor valley mood in crisp alpine sunlight, intermediate-challenging difficulty. Garden soundtrack.

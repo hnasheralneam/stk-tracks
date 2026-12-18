@@ -1,9 +1,9 @@
-# Mines of Moria — Khazad-dûm
+# Mines of Moria: Khazad-dûm
 
 - **Track ID**: `moria` (appears in SuperTuxKart as `addon_moria` under *Add-Ons*)
 - **Designer**: hna and Mistral Vibe
 - **Type**: Three-lap underground circuit
-- **Theme**: The abandoned dwarven kingdom of Khazad-dûm — torchlit basalt halls, mithril veins, lava falls, the Bridge of Khazad-dûm over a bottomless chasm, and the echoing grandeur of the Twenty-first Hall.
+- **Theme**: The abandoned dwarven kingdom of Khazad-dûm: torchlit basalt halls, mithril veins, lava falls, the Bridge of Khazad-dûm over a bottomless chasm, and the Twenty-first Hall.
 - **Music**: `kart_grand_prix.music` (stock STK)
 - **Difficulty**: Intermediate
 - **Length**: 2,215 m centerline (580 driveline rows)
@@ -12,19 +12,19 @@
 
 ## Route
 
-1. **Start/Finish Straight** (z=45) — Isolated surface straight with West-gate monument
-2. **East-gate Descent** (z=44→34) — Monumental gate, tunnel descending north with fade-in
-3. **The Grand Stair** (z=27→12) — Banked descent with sweeping turns
-4. **Twenty-first Hall** (z=6→-3) — Vast pillared chamber, 16 massive dwarven columns with mithril veins, crystal clusters, gold trim
-5. **Hall of Fire** (z=-5→-8) — Lava channels on both sides (reset hazard)
-6. **Bridge Approach** (z=-8) — Narrowing corridor
-7. **Bridge of Khazad-dûm** (z=-8, width 3.5) — Narrow stone bridge with parapets, tall canyon walls, arch supports, bottomless chasm
-8. **Lower Galleries** (z=-11→-14) — Winding tunnels with support beams, mine cart rails, crystal formations
-9. **Lava Falls** (z=-12→-8) — Vertical lava falls crossing the tunnel (reset hazard)
-10. **Balin's Tomb** (z=-6→-2) — Circular chamber with offset stone monument, pillars, crystal lights
-11. **Deeping Wall** (z=2→15) — Defensive wall ascent with booster pad
-12. **East-gate Ascent** (z=24→45) — Enclosed tunnel spiraling back to surface with fade-out
-13. **Return & Merge** (z=45) — Surface return path merging onto start straight
+1. **Start/Finish Straight** (z=45): Isolated surface straight with West-gate monument
+2. **East-gate Descent** (z=44→34): Monumental gate, tunnel descending north with fade-in
+3. **The Grand Stair** (z=27→12): Banked descent with sweeping turns
+4. **Twenty-first Hall** (z=6→-3): Vast pillared chamber, 16 massive dwarven columns with mithril veins, crystal clusters, gold trim
+5. **Hall of Fire** (z=-5→-8): Lava channels on both sides (reset hazard)
+6. **Bridge Approach** (z=-8): Narrowing corridor
+7. **Bridge of Khazad-dûm** (z=-8, width 3.5): Narrow stone bridge with parapets, tall canyon walls, arch supports, bottomless chasm
+8. **Lower Galleries** (z=-11→-14): Winding tunnels with support beams, mine cart rails, crystal formations
+9. **Lava Falls** (z=-12→-8): Vertical lava falls crossing the tunnel (reset hazard)
+10. **Balin's Tomb** (z=-6→-2): Circular chamber with offset stone monument, pillars, crystal lights
+11. **Deeping Wall** (z=2→15): Defensive wall ascent with booster pad
+12. **East-gate Ascent** (z=24→45): Enclosed tunnel spiraling back to surface with fade-out
+13. **Return & Merge** (z=45): Surface return path merging onto start straight
 
 ## Shortcuts
 
@@ -69,7 +69,7 @@ SuperTuxKart commands with `env -i HOME="$HOME" PATH=/usr/bin:/bin`.
 
 - **Geometry**: 75 objects, 37,942 faces
 - **Materials**: All 16 exported to materials.xml
-- **Checkline State Machine (`tools/checkqa.py`)**: OK — every tested line completes a lap (20 gates in 20 groups, 2 shortcut alternatives, 2-ahead activation chain, 5m verge)
+- **Checkline State Machine (`tools/checkqa.py`)**: OK, every tested line completes a lap (20 gates in 20 groups, 2 shortcut alternatives, 2-ahead activation chain, 5m verge)
 - **Headless STK 3-Lap Races (difficulty 2, 4 karts)**:
   - tux: 109s/lap, 7 rescues
   - gnu: 113s/lap, 8 rescues
@@ -83,7 +83,7 @@ Rendered 36 screenshots at 60m intervals (~3 seconds at 20 m/s). Issues found an
 
 | Issue | Fix |
 |-------|-----|
-| Missing materials (abyss, beam, gold) | Added `high_adhesion="true"` — exporter requires non-default property |
+| Missing materials (abyss, beam, gold) | Added `high_adhesion="true"` (exporter requires a non-default property) |
 | Underground pitch black | Added glow strips, brighter emissive materials, point lights in preview script |
 | Floating torches on surface | Restricted torch placement to underground sections only |
 | Sky hole in cavern ceiling | Double-sided ceiling/wall faces + transition walls at dimension changes |
@@ -102,7 +102,7 @@ Rendered 36 screenshots at 60m intervals (~3 seconds at 20 m/s). Issues found an
 
 ## Development Log
 
-### 2026-12-17 — Build, debug, and polish
+### 2026-12-17: Build, debug, and polish
 
 - Created PLAN.md with full design document (13 sectors, ~2,200m)
 - Built core track: 43 control points, Catmull-Rom spline, driveline with antenna topology, 20 checkline groups

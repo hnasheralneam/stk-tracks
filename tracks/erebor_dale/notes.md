@@ -1,4 +1,4 @@
-# Erebor & Dale — The Front Gate Run
+# Erebor & Dale: The Front Gate Run
 
 - **Track ID** `erebor_dale`
 - **Groups** Add-Ons
@@ -51,9 +51,9 @@ The gold is a banked surface with ordinary adhesion, so the slope invokes STK's 
 - **Bigger town.** A third tier of streets sits on the open terraces outside the upper wards (lanes at 58 m and 74–75 m from the centreline, on both sides), raising the count from about 100 to 158 houses. The lanes are staggered against the inner blocks, skip the civic square, river channel and road clearance. Each outer house samples the ground at all four footprint corners and carries its stone plinth 6 m below the lowest one, so nothing floats on the terraces.
 - **Verified.** Headless build/export completes cleanly (244 objects, 301,633 faces); `--profile-laps=3` ran three laps at about 69 s each with zero rescues and no missing-texture or track warnings. Backface-culled Cycles renders of the junction, the hall and the town confirm a closed ceiling, attached stalactites and the denser skyline.
 
-### 2026-12-09 revision — a wide line no longer costs a lap
+### 2026-12-09 revision: a wide line no longer costs a lap
 
-- **Why it happened.** A gate only fires when the kart's frame-to-frame segment crosses its finite p1–p2 segment, and the lap line is only re-armed when the *last* group of the chain fires. Gates were sized `road half width + 0.45 m`, so running a metre wide anywhere — the Dale squares, the quay, a side street, the cannon landing — silently killed the lap counter for the rest of the race ("I missed an entire loop").
+- **Why it happened.** A gate only fires when the kart's frame-to-frame segment crosses its finite p1–p2 segment, and the lap line is only re-armed when the *last* group of the chain fires. Gates were sized `road half width + 0.45 m`, so running a metre wide anywhere (the Dale squares, the quay, a side street, the cannon landing) silently killed the lap counter for the rest of the race ("I missed an entire loop").
 - **Wider gates.** Every checkline now spans `road half width + 6 m` (`GATE_VERGE`), so the shoulders, the squares and the quay apron are all inside the gate. At the Market start the gate is 28.8 m wide for a 16 m road.
 - **One-miss tolerance.** `tools/stkexport.check_chain()` (shared with `umbc_campus`) post-processes the exported `scene.xml` so each structure arms the **next two** groups. One missed plane no longer breaks the chain; two in a row still stop it, so cutting a section is still caught. The `<cannon>` trigger is left alone.
 - **Proof in the build.** `export_track()` now runs `tools/checkqa.py` on the staged export and refuses to export on failure. It replays the game's real state machine over the exported `quads.xml`/`graph.xml`/`scene.xml`: racing line, ±2…±8 m parallel lines, apex cuts ±4…±8 m, all three alternate routes at ±4…±8 m, and single 10 m and 16 m excursions at ~50 places around the lap. It also checks gate coverage, that no gate reaches a far-away part of the lap, that no gate end touches a neighbouring corridor, and that a lap cannot count before the driver has actually driven it.
